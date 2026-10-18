@@ -1,6 +1,6 @@
 'use strict';
 
-// Zoho Recruit API client (C3).
+// Zoho Recruit API client — Phase C, task C3 (C3.1–C3.3).
 // All calls go through makeRequest() so auth, retries, and errors stay in one place.
 
 const axios = require('axios');

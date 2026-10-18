@@ -1,6 +1,7 @@
 'use strict';
 
-// Read-only inspector: fetch one Zoho candidate and show extractScoringInput() output.
+// Read-only inspector for Phase C, task C4 (C4.1/C4.2 output, C4.3 verification).
+// Fetches one Zoho candidate and shows extractScoringInput() output.
 // Usage: npm run inspect:candidate -- <numeric-candidate-id>
 //        npm run inspect:candidate -- --first
 //        npm run inspect:candidate -- --list [count]
@@ -55,8 +56,8 @@ function renderCandidate(candidate, fallbackId) {
     if (input.skills.length === 0) {
         warnings.push('no skills extracted — check Skill_Set');
     }
-    if (input.yearsExperience === 0) {
-        warnings.push('yearsExperience is 0 — check Years_of_Experience');
+    if (input.experience_years === 0) {
+        warnings.push('experience_years is 0 — check Years_of_Experience');
     }
     if (warnings.length) {
         console.log(`\nWARN\n- ${warnings.join('\n- ')}`);
@@ -121,7 +122,11 @@ async function main() {
     renderCandidate(candidate, first);
 }
 
-main().catch((error) => {
-    console.error(error.message);
-    process.exitCode = 1;
-});
+if (require.main === module) {
+    main().catch((error) => {
+        console.error(error.message);
+        process.exitCode = 1;
+    });
+}
+
+module.exports = { firstCandidate, listCandidates, renderCandidate };

@@ -1,6 +1,7 @@
 'use strict';
 
-// Read-only smoke test for the Zoho read flow.
+// Read-only smoke test for the Zoho read flow — Phase C, tasks C2 (C2.1–C2.3)
+// and C3 (C3.1–C3.3).
 // Usage: npm run smoke
 // Optional: ZOHO_SMOKE_JOB_ID=ZR_1_JOB npm run smoke
 

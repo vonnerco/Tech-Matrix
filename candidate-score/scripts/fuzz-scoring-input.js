@@ -1,6 +1,6 @@
 'use strict';
 
-// Seeded fuzz test for C4.1: extractScoringInput().
+// Seeded fuzz test for Phase C, task C4 (C4.1/C4.2): extractScoringInput().
 // Usage: npm run test:fuzz [-- <iterations> <seed>]
 
 const { inspect } = require('node:util');
@@ -128,6 +128,28 @@ function randomCandidate() {
     return candidate;
 }
 
+function assertSkillArray(value, label) {
+    if (!Array.isArray(value)) {
+        throw new Error(`${label} is not an array`);
+    }
+    for (const skill of value) {
+        if (
+            typeof skill !== 'string' ||
+            !skill ||
+            skill !== skill.trim() ||
+            skill !== skill.toLowerCase()
+        ) {
+            throw new Error(`invalid ${label} entry: ${inspect(skill)}`);
+        }
+    }
+}
+
+function assertExperience(value, label) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+        throw new Error(`invalid ${label}: ${inspect(value)}`);
+    }
+}
+
 function assertInvariants(candidate) {
     const input = extractScoringInput(candidate);
 
@@ -136,27 +158,32 @@ function assertInvariants(candidate) {
     }
 
     const keys = Object.keys(input).sort().join(',');
-    if (keys !== 'skills,yearsExperience') {
+    if (keys !== 'candidate_id,current_title,education,experience_years,job_requirements,name,skills') {
         throw new Error(`unexpected output keys: ${keys}`);
     }
 
-    if (!Array.isArray(input.skills)) {
-        throw new Error('skills is not an array');
-    }
-
-    for (const skill of input.skills) {
-        if (typeof skill !== 'string' || !skill || skill !== skill.trim()) {
-            throw new Error(`invalid skill: ${inspect(skill)}`);
+    for (const key of ['candidate_id', 'name', 'current_title', 'education']) {
+        if (typeof input[key] !== 'string') {
+            throw new Error(`${key} is not a string`);
         }
     }
 
-    if (
-        typeof input.yearsExperience !== 'number' ||
-        !Number.isFinite(input.yearsExperience) ||
-        input.yearsExperience < 0
-    ) {
-        throw new Error(`invalid yearsExperience: ${inspect(input.yearsExperience)}`);
+    assertSkillArray(input.skills, 'skills');
+    assertExperience(input.experience_years, 'experience_years');
+
+    const requirements = input.job_requirements;
+    if (!requirements || typeof requirements !== 'object' || Array.isArray(requirements)) {
+        throw new Error('job_requirements is not an object');
     }
+
+    const reqKeys = Object.keys(requirements).sort().join(',');
+    if (reqKeys !== 'min_experience,required_skills,title_keywords') {
+        throw new Error(`unexpected job_requirements keys: ${reqKeys}`);
+    }
+
+    assertSkillArray(requirements.required_skills, 'required_skills');
+    assertSkillArray(requirements.title_keywords, 'title_keywords');
+    assertExperience(requirements.min_experience, 'min_experience');
 }
 
 console.log('Candidate Score — scoring input fuzz test\n');

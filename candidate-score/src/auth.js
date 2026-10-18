@@ -1,5 +1,7 @@
 'use strict';
 
+// Zoho Recruit token management — Phase C, task C2 (C2.1–C2.3).
+
 const path = require('path');
 const axios = require('axios');
 const dotenv = require('dotenv');

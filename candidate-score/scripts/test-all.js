@@ -1,6 +1,6 @@
 'use strict';
 
-// Run the scoring-input tests in one command.
+// Phase C, tasks C2–C4 — run the read-flow tests in one command.
 // Usage: npm run test:all [-- --live] [-- --iterations 20000] [-- --seed 12345]
 //
 // Default: offline unit + fuzz tests. --live adds the read-only Zoho smoke test
@@ -61,7 +61,7 @@ if (live) {
         console.error('\nFAIL  live checks — candidate-score/.env not found');
     } else {
         run('Zoho smoke test', 'smoke.js');
-        run('first candidate mapping', 'inspect-candidate.js', ['--first']);
+        run('C4.3 real-candidate contract', 'verify-c4-3.js', ['--first']);
     }
 }
 

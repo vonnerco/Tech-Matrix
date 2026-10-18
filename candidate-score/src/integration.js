@@ -1,7 +1,7 @@
 'use strict';
 
-// Orchestrator: pull candidates from Zoho, extract scoring inputs, score, write back.
-// Wired end-to-end after C3/C4. Until then `npm start` reports what is still pending.
+// Orchestrator — post-C4 end-to-end wiring (pull, extract, score, write back).
+// Not part of a numbered Phase C subtask. Until wired, `npm start` reports what is pending.
 
 const { getAccessToken } = require('./auth');
 const { getCandidatesForJob } = require('./zoho-client');

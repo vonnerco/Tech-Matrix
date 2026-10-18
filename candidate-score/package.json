@@ -11,6 +11,7 @@
     "test:all": "node scripts/test-all.js",
     "test:fuzz": "node scripts/fuzz-scoring-input.js",
     "inspect:candidate": "node scripts/inspect-candidate.js",
+    "verify:c4.3": "node scripts/verify-c4-3.js",
     "smoke": "node scripts/smoke.js"
   },
   "dependencies": {

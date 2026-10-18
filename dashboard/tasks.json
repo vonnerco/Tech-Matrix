@@ -1,6 +1,6 @@
 {
   "project": "Candidate Score — Wedge Strategy",
-  "lastUpdated": "2026-10-18T01:21:10.014Z",
+  "lastUpdated": "2026-10-18T01:33:52.754Z",
   "updatedBy": "sync",
   "phases": [
     {
@@ -222,7 +222,7 @@
       "zoho-c2-3": true,
       "zoho-c3-1": true,
       "zoho-c4-2": true,
-      "zoho-c4-3": false,
+      "zoho-c4-3": true,
       "zoho-d1-1": true,
       "zoho-d1-2": false,
       "zoho-d1-3": false,

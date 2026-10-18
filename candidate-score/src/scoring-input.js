@@ -1,12 +1,24 @@
 'use strict';
 
-// Zoho Recruit → ScoringInput (C4).
-// Pure mapping: no network, no writes. Missing or malformed fields degrade to empty input.
+// Zoho Recruit → ScoringInput — Phase C, task C4 (C4.1/C4.2).
+// Pure mapping: no network, no writes. Missing or malformed fields degrade to safe defaults.
+
+/**
+ * @typedef {object} JobRequirements
+ * @property {string[]} required_skills
+ * @property {number} min_experience
+ * @property {string[]} title_keywords
+ */
 
 /**
  * @typedef {object} ScoringInput
+ * @property {string} candidate_id
+ * @property {string} name
  * @property {string[]} skills
- * @property {number} yearsExperience
+ * @property {number} experience_years
+ * @property {string} current_title
+ * @property {string} education
+ * @property {JobRequirements} job_requirements
  */
 
 /**
@@ -52,18 +64,43 @@ function parseYearsExperience(value) {
     return Number.isFinite(years) ? years : 0;
 }
 
+function text(value) {
+    return typeof value === 'string' ? value.trim() : '';
+}
+
+function normalizedSkills(value) {
+    return splitSkills(value).map((skill) => skill.toLowerCase());
+}
+
+function isPlainObject(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
 /**
  * Map a Zoho Recruit candidate record to the scoring engine's input shape (C4.1).
- * Empty or missing fields become [] / 0 instead of throwing.
+ * Empty or missing fields become '' / [] / 0 instead of throwing (C4.2).
  * @param {object|null|undefined} candidate
+ * @param {object|null|undefined} [jobDescription]
  * @returns {ScoringInput}
  */
-function extractScoringInput(candidate) {
-    const source = candidate && typeof candidate === 'object' ? candidate : {};
+function extractScoringInput(candidate, jobDescription) {
+    const source = isPlainObject(candidate) ? candidate : {};
+    const requirements = isPlainObject(jobDescription) ? jobDescription : {};
+    const firstName = text(source.First_Name);
+    const lastName = text(source.Last_Name);
 
     return {
-        skills: splitSkills(source.Skill_Set),
-        yearsExperience: parseYearsExperience(source.Years_of_Experience)
+        candidate_id: source.id === undefined || source.id === null ? '' : String(source.id),
+        name: [firstName, lastName].filter(Boolean).join(' '),
+        skills: normalizedSkills(source.Skill_Set),
+        experience_years: parseYearsExperience(source.Years_of_Experience),
+        current_title: text(source.Current_Job_Title),
+        education: text(source.Education),
+        job_requirements: {
+            required_skills: normalizedSkills(requirements.required_skills),
+            min_experience: parseYearsExperience(requirements.min_experience),
+            title_keywords: normalizedSkills(requirements.title_keywords)
+        }
     };
 }
 

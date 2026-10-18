@@ -5,13 +5,13 @@
 **Overall (tasks + subtasks)**
 
 ```text
-████████░░░░░░░░░░░░  41%   —   38 / 93 items complete
+████████░░░░░░░░░░░░  42%   —   39 / 93 items complete
 ```
 
 **Full task list (tasks + build steps)**
 
 ```text
-████████░░░░░░░░░░░░  41%   —   38 / 93 items complete
+████████░░░░░░░░░░░░  42%   —   39 / 93 items complete
 ```
 
 > **Last updated:** 2026-10-18 — updated by sync
@@ -1502,7 +1502,7 @@ This gets you to "working demo" in an afternoon. Then you replace the no-code la
 </details>
 
 <details>
-<summary><strong>Phase C — Build the Read Flow (2–4 hours)</strong> — <code>[ ] 11/12</code></summary>
+<summary><strong>Phase C — Build the Read Flow (2–4 hours)</strong> — <code>[x] 12/12</code></summary>
 
 <details>
 <summary><strong>C1 — Set Up Your Project Structure</strong> — <code>[x] 3/3</code></summary>
@@ -1544,15 +1544,15 @@ This gets you to "working demo" in an afternoon. Then you replace the no-code la
 </details>
 
 <details>
-<summary><strong>C4 — Extract Scoring Inputs from Candidate Data</strong> — <code>[ ] 2/3</code></summary>
+<summary><strong>C4 — Extract Scoring Inputs from Candidate Data</strong> — <code>[x] 3/3</code></summary>
 
 ```text
-█████████████░░░░░░░  67%   —   2 / 3 substeps complete
+████████████████████  100%   —   3 / 3 substeps complete
 ```
 
 - [x] **C4.1** Write extractScoringInput() mapping Zoho fields to your scoring input (skills split on commas, experience parsed to a number) — `done`
 - [x] **C4.2** Handle empty or missing fields (no Skill_Set, no Years_of_Experience) without throwing — `done`
-- [ ] **C4.3** Run it against one real candidate and confirm the output matches your scoring engine's expected shape — `todo`
+- [x] **C4.3** Run it against one real candidate and confirm the output matches your scoring engine's expected shape — `done`
 
 </details>
 
@@ -1735,10 +1735,10 @@ Before touching any code, understand why this specific ATS:
 
 Zoho wins on speed and risk. You can go from zero to a working integration in a single afternoon without spending a dollar or talking to a human. That matters because your goal right now is proof, not perfection.
 
-**Build progress** — `[ ] 38/71 substeps`
+**Build progress** — `[ ] 39/71 substeps`
 
 ```text
-███████████░░░░░░░░░  54%   —   38 / 71 substeps complete
+███████████░░░░░░░░░  55%   —   39 / 71 substeps complete
 ```
 
 <details>
@@ -1848,7 +1848,7 @@ Zoho wins on speed and risk. You can go from zero to a working integration in a 
 </details>
 
 <details>
-<summary><strong>Phase C — Build the Read Flow (2–4 hours)</strong> — <code>[ ] 11/12</code></summary>
+<summary><strong>Phase C — Build the Read Flow (2–4 hours)</strong> — <code>[x] 12/12</code></summary>
 
 <details>
 <summary><strong>C1 — Set Up Your Project Structure</strong> — <code>[x] 3/3</code></summary>
@@ -1890,15 +1890,15 @@ Zoho wins on speed and risk. You can go from zero to a working integration in a 
 </details>
 
 <details>
-<summary><strong>C4 — Extract Scoring Inputs from Candidate Data</strong> — <code>[ ] 2/3</code></summary>
+<summary><strong>C4 — Extract Scoring Inputs from Candidate Data</strong> — <code>[x] 3/3</code></summary>
 
 ```text
-█████████████░░░░░░░  67%   —   2 / 3 substeps complete
+████████████████████  100%   —   3 / 3 substeps complete
 ```
 
 - [x] **C4.1** Write extractScoringInput() mapping Zoho fields to your scoring input (skills split on commas, experience parsed to a number) — `done`
 - [x] **C4.2** Handle empty or missing fields (no Skill_Set, no Years_of_Experience) without throwing — `done`
-- [ ] **C4.3** Run it against one real candidate and confirm the output matches your scoring engine's expected shape — `todo`
+- [x] **C4.3** Run it against one real candidate and confirm the output matches your scoring engine's expected shape — `done`
 
 </details>
 
