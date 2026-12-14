@@ -68,6 +68,7 @@ const payload = {
     lead: "Hi, and welcome.",
     body: [
       `<p style="margin:0 0 14px">You have been given access to <strong>Candidate Skill Match</strong> &mdash; a private tool for checking how well a candidate fits a role before you spend time tailoring anything.</p>`,
+      `<p style="margin:0 0 14px"><strong>It's completely free to use.</strong></p>`,
       `<p style="margin:0 0 8px"><strong>What you can do with it</strong></p>`,
       `<ul style="margin:0 0 16px;padding-left:20px">`,
       `<li>Upload a candidate's resume (PDF or DOCX) and paste the target role.</li>`,
