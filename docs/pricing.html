@@ -26,7 +26,7 @@
             // build differs from BUILD below, reload once with a cache-busting
             // query. Bump BUILD and version.json together on every deploy.
             (function () {
-                var BUILD = "20261016i";
+                var BUILD = "20261214a";
                 try {
                     fetch("version.json?_=" + Date.now(), { cache: "no-store" })
                         .then(function (r) {
@@ -274,6 +274,11 @@
                 font-weight: 500;
                 font-size: var(--lead-size);
                 line-height: var(--lead-line);
+            }
+            .actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem;
             }
 
             .btn {
@@ -605,6 +610,12 @@
                 <p class="lead">
                     Start free, upgrade when a client asks for your submittals.
                 </p>
+                <div class="actions">
+                    <a class="btn btn-ghost" href="candidate-match.html"
+                        >Candidate skill match</a
+                    >
+                    <a class="btn btn-ghost" href="./">Resume generator</a>
+                </div>
             </section>
 
             <section class="block wrap" aria-labelledby="plans-heading">
